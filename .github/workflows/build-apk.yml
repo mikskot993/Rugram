@@ -26,7 +26,7 @@ jobs:
           accept-android-sdk-licenses: true
 
       - name: Extract Rugram
-        run: unzip -q Rugram-Android-ready.zip -d app
+        run: unzip -q Rugram-Android-mobile-fix.zip -d app
 
       - name: Install dependencies
         working-directory: app
