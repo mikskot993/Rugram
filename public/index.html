@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#229ed9">
+  <title>Rugram — мессенджер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <header class="brand"><div class="brand-mark">R</div><div><b>Rugram</b><small>твой круг общения</small></div></header>
+    <div id="auth" class="auth">
+      <h2>Вход в Rugram</h2>
+      <input id="email" type="email" placeholder="Электронная почта" autocomplete="email">
+      <input id="password" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password">
+      <input id="displayName" placeholder="Имя (для регистрации)">
+      <div class="auth-actions">
+        <button id="signIn">Войти</button><button id="signUp" class="secondary">Регистрация</button>
+      </div>
+      <p id="authStatus" class="hint">Создай аккаунт или войди, чтобы начать.</p>
+    </div>
+    <section id="chatList" class="chat-list hidden">
+      <div class="section-label">ЧАТЫ</div>
+      <button class="chat-preview active"><span class="avatar">🌐</span><span><b>Общий чат</b><small>Комната сообщества Rugram</small></span><i class="online-dot"></i></button>
+      <div class="sidebar-note">Это стартовая версия. Личные чаты и группы добавим следующим этапом.</div>
+      <button id="signOut" class="signout">Выйти из аккаунта</button>
+    </section>
+  </aside>
+  <main class="conversation">
+    <header class="topbar"><div class="avatar">🌐</div><div class="chat-title"><b>Общий чат</b><small id="connection">Войдите, чтобы подключиться</small></div><div class="top-actions"><button id="voiceCall" title="Голосовой звонок" disabled>☎</button><button id="videoCall" title="Видеозвонок" disabled>▣</button></div></header>
+    <div id="welcome" class="welcome"><div class="welcome-icon">✦</div><h1>Добро пожаловать в Rugram</h1><p>Войди или зарегистрируйся слева, чтобы отправлять сообщения и тестировать звонки.</p></div>
+    <div id="messages" class="messages hidden" aria-live="polite"></div>
+    <div id="callPanel" class="call-panel hidden">
+      <div><b id="callTitle">Звонок</b><p id="callStatus">Ожидание соединения…</p></div>
+      <video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video>
+      <button id="hangup" class="danger">Завершить звонок</button>
+    </div>
+    <form id="composer" class="composer hidden">
+      <input id="messageInput" maxlength="4000" placeholder="Написать сообщение…" autocomplete="off">
+      <button type="submit" aria-label="Отправить">➤</button>
+    </form>
+  </main>
+</div>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
