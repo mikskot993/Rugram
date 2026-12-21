@@ -1,0 +1,21 @@
+{
+  "name": "rugram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rugram realtime messenger starter",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "android:prepare": "npx cap add android && npx cap sync android"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

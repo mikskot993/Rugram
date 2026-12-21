@@ -1,0 +1,6 @@
+{
+  "appId": "com.rugram.messenger",
+  "appName": "Rugram",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}
