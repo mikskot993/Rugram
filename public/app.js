@@ -2,7 +2,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 // Supabase public client settings.
  // Для Android укажи адрес опубликованного Node.js сервера Rugram ниже.
-const RUGRAM_SERVER_URL = "https://YOUR-RUGRAM-SERVER.example";
+const const RUGRAM_SERVER_URL = "https://rugram-8cg4.onrender.com";
 const SUPABASE_URL = "https://fqtaqvnkuzlafimlciah.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Jir38EbqsnJJx-l7LlAenA_m2OjxaNK";
 const configured = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR_");
