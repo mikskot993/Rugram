@@ -1,0 +1,49 @@
+name: Build Rugram APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Extract Rugram
+        run: unzip -q Rugram-Android-ready.zip -d app
+
+      - name: Install dependencies
+        working-directory: app
+        run: |
+          npm install
+          npm install @capacitor/android@^7.4.3
+
+      - name: Prepare Android
+        working-directory: app
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rugram-APK
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
